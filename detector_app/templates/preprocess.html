@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Preprocess Dataset - IoMT Security</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f9;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #0b3d91;
+            color: white;
+            padding: 0 40px;
+            overflow: hidden;
+        }
+
+        .navbar .logo {
+            float: left;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 18px 0;
+        }
+
+        .navbar .menu {
+            float: right;
+        }
+
+        .navbar a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 18px 16px;
+            font-size: 15px;
+        }
+
+        .navbar a:hover {
+            background-color: #062a66;
+        }
+
+        /* Container */
+        .container {
+            margin: 30px 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #0b3d91;
+            margin-top: 0;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            background-color: #0b3d91;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #062a66;
+        }
+
+        /* Table preview */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 13px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #0b3d91;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+
+        .table-wrapper {
+            max-height: 400px;
+            overflow: auto;
+            border: 1px solid #ddd;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">IoMT Security</div>
+    <div class="menu">
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/upload/">Upload</a>
+        <a href="/train/">Train</a>
+        <a href="/compare/">Compare</a>
+        <a href="/detect/">Detection</a>
+        <a href="/logout/">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Preprocess Dataset</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn">Run Preprocessing</button>
+    </form>
+
+    {% if headers %}
+        <h3>Preprocessed Data Preview</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    {% for h in headers %}
+                        <th>{{ h }}</th>
+                    {% endfor %}
+                </tr>
+
+                {% for row in rows %}
+                <tr>
+                    {% for cell in row %}
+                        <td>{{ cell|floatformat:4 }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

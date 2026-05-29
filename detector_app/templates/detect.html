@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Real-Time Detection - IoMT Security</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f9;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #0b3d91;
+            color: white;
+            padding: 0 40px;
+            overflow: hidden;
+        }
+
+        .navbar .logo {
+            float: left;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 18px 0;
+        }
+
+        .navbar .menu {
+            float: right;
+        }
+
+        .navbar a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 18px 16px;
+            font-size: 15px;
+        }
+
+        .navbar a:hover {
+            background-color: #062a66;
+        }
+
+        /* Container */
+        .container {
+            margin: 30px 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            max-width: 900px;
+        }
+
+        h2 {
+            color: #0b3d91;
+            margin-top: 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px 25px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-top: 5px;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 12px 18px;
+            background-color: #0b3d91;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .btn:hover {
+            background-color: #062a66;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .normal {
+            background: #e6f7ec;
+            color: #1b7f3b;
+            border: 1px solid #b6e2c6;
+        }
+
+        .attack {
+            background: #fdecea;
+            color: #b71c1c;
+            border: 1px solid #f5c2c0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">IoMT Security</div>
+    <div class="menu">
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/upload/">Upload</a>
+        <a href="/preprocess/">Preprocess</a>
+        <a href="/train/">Train</a>
+        <a href="/compare/">Compare</a>
+        <a href="/logout/">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Real-Time Anomaly Detection</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="grid">
+            <div>
+                <label>Duration (dur)</label>
+                <input type="text" name="dur" required>
+            </div>
+
+            <div>
+                <label>Source Packets (spkts)</label>
+                <input type="text" name="spkts" required>
+            </div>
+
+            <div>
+                <label>Destination Packets (dpkts)</label>
+                <input type="text" name="dpkts" required>
+            </div>
+
+            <div>
+                <label>Source Bytes (sbytes)</label>
+                <input type="text" name="sbytes" required>
+            </div>
+
+            <div>
+                <label>Destination Bytes (dbytes)</label>
+                <input type="text" name="dbytes" required>
+            </div>
+
+            <div>
+                <label>Rate</label>
+                <input type="text" name="rate" required>
+            </div>
+
+            <div>
+                <label>Source TTL (sttl)</label>
+                <input type="text" name="sttl" required>
+            </div>
+
+            <div>
+                <label>Destination TTL (dttl)</label>
+                <input type="text" name="dttl" required>
+            </div>
+
+            <div>
+                <label>Source Load (sload)</label>
+                <input type="text" name="sload" required>
+            </div>
+
+            <div>
+                <label>Destination Load (dload)</label>
+                <input type="text" name="dload" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn">Run Detection</button>
+    </form>
+
+    {% if result %}
+        {% if result == "Normal" %}
+            <div class="result normal">
+                ✔ Traffic Status: NORMAL
+            </div>
+        {% else %}
+            <div class="result attack">
+                ⚠ Detected Attack Type: {{ result }}
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+
+</body>
+</html>

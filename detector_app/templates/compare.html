@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Model Comparison - IoMT Security</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f9;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #0b3d91;
+            color: white;
+            padding: 0 40px;
+            overflow: hidden;
+        }
+
+        .navbar .logo {
+            float: left;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 18px 0;
+        }
+
+        .navbar .menu {
+            float: right;
+        }
+
+        .navbar a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 18px 16px;
+            font-size: 15px;
+        }
+
+        .navbar a:hover {
+            background-color: #062a66;
+        }
+
+        /* Container */
+        .container {
+            margin: 30px 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #0b3d91;
+            margin-top: 0;
+        }
+
+        .chart-box {
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">IoMT Security</div>
+    <div class="menu">
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/upload/">Upload</a>
+        <a href="/preprocess/">Preprocess</a>
+        <a href="/train/">Train</a>
+        <a href="/detect/">Detection</a>
+        <a href="/logout/">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Algorithm Accuracy Comparison</h2>
+
+    <div class="chart-box">
+        <canvas id="accuracyChart"></canvas>
+    </div>
+</div>
+
+<script>
+    const dataObj = {{ data|safe }};
+
+    const labels = Object.keys(dataObj);
+    const values = Object.values(dataObj);
+
+    const ctx = document.getElementById('accuracyChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Accuracy',
+                data: values,
+                backgroundColor: '#0b3d91'
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 1
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
